@@ -11,14 +11,14 @@
   "services": [
     {
       "type": "openapi",
-      "endpoint": "https://raw.githubusercontent.com/fachruz/upgradeproof-gamma/main/openapi.json"
+      "endpoint": "https://fachruz.github.io/upgradeproof-gamma/openapi.json"
     }
   ],
   "payments": [
     {
       "type": "gamma",
       "signature": "btauth/1",
-      "balance": "https://raw.githubusercontent.com/fachruz/upgradeproof-gamma/main/balance.json"
+      "balance": "https://fachruz.github.io/upgradeproof-gamma/balance.json"
     }
   ],
   "docs": "https://github.com/fachruz/upgradeproof-gamma"
