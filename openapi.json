@@ -1,0 +1,51 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "UpgradeProof + Gamma",
+    "version": "0.1.0",
+    "description": "Testnet prototype API description. Case intake endpoint is not live yet; Gamma spend attribution is verified on-chain via GammaSpent."
+  },
+  "servers": [
+    {
+      "url": "https://github.com/fachruz/upgradeproof-gamma"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "btauth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Bittensor-Signature"
+      }
+    }
+  },
+  "paths": {
+    "/cases": {
+      "post": {
+        "operationId": "createUpgradeCase",
+        "summary": "Create a dependency-upgrade case paid with Gamma",
+        "security": [{ "btauth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["repo", "dependency", "from_version", "to_version"],
+                "properties": {
+                  "repo": { "type": "string" },
+                  "dependency": { "type": "string" },
+                  "from_version": { "type": "string" },
+                  "to_version": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": { "description": "Case accepted for miner patching" }
+        }
+      }
+    }
+  }
+}

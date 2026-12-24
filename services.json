@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "name": "UpgradeProof + Gamma",
+  "description": "Testnet prototype for verified dependency-migration cases paid with Gamma. No customer, no emission. Bypass patch, no reward.",
+  "publishers": [
+    {
+      "netuid": 771,
+      "hotkey": "5HKtnAuaWS6uK6Zpwi8Rgk9yTgaaSnSp8miKwaacnu2yF8GN"
+    }
+  ],
+  "services": [
+    {
+      "type": "openapi",
+      "endpoint": "https://raw.githubusercontent.com/fachruz/upgradeproof-gamma/main/openapi.json"
+    }
+  ],
+  "payments": [
+    {
+      "type": "gamma",
+      "signature": "btauth/1",
+      "balance": "https://raw.githubusercontent.com/fachruz/upgradeproof-gamma/main/balance.json"
+    }
+  ],
+  "docs": "https://github.com/fachruz/upgradeproof-gamma"
+}
